@@ -176,6 +176,7 @@
         </p>
 
         <p id="custom-note-display" class="hidden mt-3.5 px-4 py-3 rounded-2xl bg-[#152E1F]/80 border border-[#CDA983]/35 text-[13.5px] text-[#F3E7D7] leading-relaxed"></p>
+        <div id="sender-badge-display" class="hidden mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#CDA983]/20 border border-[#CDA983]/50 text-[#F3E7D7] text-xs font-bold"></div>
 
         <!-- Quick Jump 3-Column Strip -->
         <div class="grid grid-cols-3 gap-2 mt-5 text-left">
@@ -516,8 +517,9 @@
             class="w-full flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-[#CDA983] hover:bg-[#d8b895] text-[#152E1F] text-xs font-extrabold transition cursor-pointer"
           >
             <i data-lucide="link" class="w-3.5 h-3.5"></i>
-            <span>이 설정으로 전달 링크 복사</span>
+            <span id="label-copy-personalized-link">이 설정으로 전달 링크 복사</span>
           </button>
+          <p id="personalize-copy-status" class="hidden text-center text-xs font-extrabold text-[#2B6445] bg-[#EEF5F0] border border-[#BBDAC6] rounded-xl py-2 px-3"></p>
           <div class="flex items-center justify-end gap-2">
             <button
               id="btn-clear-personalize"
@@ -563,19 +565,43 @@
       </div>
 
       <p class="text-[12.5px] text-[#5C6B61] mb-3.5 leading-relaxed">
-        지인 이름을 적으면 그분 이름으로 맞춤 인사말이 열리는 링크를 만들 수 있어요. 비워두면 일반 링크로 공유됩니다.
+        받는 지인 이름과 내 이름을 적으면 맞춤 생일 카드로 공유할 수 있어요. 비워두면 기본 카드로 전달됩니다.
       </p>
 
-      <div class="mb-4">
-        <label for="input-share-friend" class="block text-xs font-bold text-[#1E3F2B] mb-1">공유할 지인 이름 (선택)</label>
-        <input
-          id="input-share-friend"
-          type="text"
-          maxlength="20"
-          placeholder="예: 지수 (비워두면 기본 인사말)"
-          class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD5C5] bg-white text-sm text-[#1D2B22] focus:outline-none focus:border-[#3B7A57]"
-        />
+      <div class="space-y-3 mb-4">
+        <div>
+          <label for="input-share-friend" class="block text-xs font-bold text-[#1E3F2B] mb-1">받는 지인 이름 (선택)</label>
+          <input
+            id="input-share-friend"
+            type="text"
+            maxlength="20"
+            placeholder="예: 지수 (비워두면 기본 인사말)"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD5C5] bg-white text-sm text-[#1D2B22] focus:outline-none focus:border-[#3B7A57]"
+          />
+        </div>
+        <div>
+          <label for="input-share-sender" class="block text-xs font-bold text-[#1E3F2B] mb-1">보내는 분 / 내 이름 (선택)</label>
+          <input
+            id="input-share-sender"
+            type="text"
+            maxlength="30"
+            placeholder="예: 송수진 (카드 상단에 From. 송수진 표시)"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD5C5] bg-white text-sm text-[#1D2B22] focus:outline-none focus:border-[#3B7A57]"
+          />
+        </div>
+        <div>
+          <label for="input-share-note" class="block text-xs font-bold text-[#1E3F2B] mb-1">축하 한마디 (선택)</label>
+          <input
+            id="input-share-note"
+            type="text"
+            maxlength="80"
+            placeholder="예: 생일 축하해! 혜택 꼭 챙겨 써 :)"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD5C5] bg-white text-sm text-[#1D2B22] focus:outline-none focus:border-[#3B7A57]"
+          />
+        </div>
       </div>
+
+      <p id="share-copy-status" class="hidden mb-3 text-center text-xs font-extrabold text-[#2B6445] bg-[#EEF5F0] border border-[#BBDAC6] rounded-xl py-2 px-3"></p>
 
       <div class="space-y-2">
         <button
@@ -593,7 +619,7 @@
             class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#CDA983] hover:bg-[#d8b895] text-[#152E1F] text-xs font-extrabold transition cursor-pointer"
           >
             <i data-lucide="link" class="w-3.5 h-3.5"></i>
-            <span>링크 복사</span>
+            <span id="label-copy-share-url">링크 복사</span>
           </button>
           <button
             id="btn-copy-share-text"
@@ -601,7 +627,7 @@
             class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#F4EFE6] hover:bg-[#eae0d1] text-[#1E3F2B] text-xs font-extrabold transition cursor-pointer"
           >
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span>문구 복사</span>
+            <span id="label-copy-share-text">문구 복사</span>
           </button>
         </div>
       </div>
@@ -611,7 +637,7 @@
   <!-- Toast Notification -->
   <div
     id="toast"
-    class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#152E1F] border border-[#CDA983]/50 text-[#FBF9F5] text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2 whitespace-nowrap"
+    class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[70] px-4 py-3 rounded-full bg-[#152E1F] border-2 border-[#CDA983] text-[#FBF9F5] text-[13px] font-extrabold shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2 whitespace-nowrap"
     role="status"
     aria-live="polite"
   ></div>
@@ -937,9 +963,13 @@
         noteEl.classList.add('hidden');
       }
 
+      const senderBadgeEl = document.getElementById('sender-badge-display');
       if (state.sender.trim()) {
-        senderEl.textContent = `${state.sender.trim()} · 소중한 생일, 기분 좋은 하루 보내세요 🎂`;
+        senderBadgeEl.textContent = `💌 From. ${state.sender.trim()}`;
+        senderBadgeEl.classList.remove('hidden');
+        senderEl.textContent = `${state.sender.trim()}님이 공유한 생일 가이드입니다 · 궁금한 점은 언제든 편하게 연락 주세요.`;
       } else {
+        senderBadgeEl.classList.add('hidden');
         senderEl.textContent = '소중한 생일, 기분 좋은 하루 보내세요 🎂 궁금한 점이나 안부가 필요하실 땐 언제든 편하게 연락 주세요.';
       }
     }
@@ -1583,11 +1613,29 @@
       document.body.removeChild(textarea);
     }
 
+    function showInlineCopyStatus(elId, message) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = message;
+      el.classList.remove('hidden');
+    }
+
+    function flashButtonLabel(spanId, doneText, defaultText) {
+      const sp = document.getElementById(spanId);
+      if (!sp) return;
+      sp.textContent = doneText;
+      setTimeout(() => {
+        sp.textContent = defaultText;
+      }, 2200);
+    }
+
     function openModal() {
       const modal = document.getElementById('personalize-modal');
       document.getElementById('input-recipient').value = state.recipient;
       document.getElementById('input-sender').value = state.sender;
       document.getElementById('input-note').value = state.note;
+      const st = document.getElementById('personalize-copy-status');
+      if (st) st.classList.add('hidden');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -1601,6 +1649,10 @@
     function openShareModal() {
       const modal = document.getElementById('share-modal');
       document.getElementById('input-share-friend').value = '';
+      document.getElementById('input-share-sender').value = state.recipient || '';
+      document.getElementById('input-share-note').value = '';
+      const st = document.getElementById('share-copy-status');
+      if (st) st.classList.add('hidden');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -1680,7 +1732,7 @@
       };
 
       const handleCopy = () => {
-        copyTextToClipboard(buildCopyMessage(), '📋 카톡/문자용 생일 문구가 복사되었어요!');
+        copyTextToClipboard(buildCopyMessage(), '✅ 복사 완료되었습니다! 카톡에 붙여넣어 보내세요.');
       };
 
       document.getElementById('btn-confetti').addEventListener('click', handleConfetti);
@@ -1884,10 +1936,12 @@
         const nt = document.getElementById('input-note').value.trim();
         const url = buildShareUrl(rec, snd, nt);
         const previewWarn = !PUBLIC_BASE_URL.trim() && isTemporaryPreview();
-        const label = previewWarn
-          ? '⚠️ 미리보기 주소라 배포 후 링크가 열립니다!'
-          : (rec ? `🔗 ${rec}님 맞춤 생일 링크가 복사되었어요!` : '🔗 생일 혜택 가이드 링크가 복사되었어요!');
-        copyTextToClipboard(url, label);
+        const msg = previewWarn
+          ? '⚠️ 복사 완료되었습니다! (배포된 주소에서 열립니다)'
+          : '✅ 복사 완료되었습니다! 카톡에 붙여넣어 보내세요.';
+        copyTextToClipboard(url, msg);
+        showInlineCopyStatus('personalize-copy-status', msg);
+        flashButtonLabel('label-copy-personalized-link', '✅ 복사 완료되었습니다!', '이 설정으로 전달 링크 복사');
       });
 
       // Share card & modal events
@@ -1902,48 +1956,60 @@
         const previewWarn = !PUBLIC_BASE_URL.trim() && isTemporaryPreview();
         copyTextToClipboard(
           cleanUrl,
-          previewWarn ? '⚠️ 미리보기 주소라 웹 배포 후 공유해 주세요!' : '🔗 12월 생일 혜택 링크가 복사되었어요!'
+          previewWarn ? '⚠️ 복사 완료되었습니다! (배포 후 공유해 주세요)' : '✅ 복사 완료되었습니다! 링크를 붙여넣어 공유하세요.'
         );
       });
 
       document.getElementById('btn-copy-share-url').addEventListener('click', () => {
         const friend = document.getElementById('input-share-friend').value.trim();
-        const url = buildShareUrl(friend, '', '');
+        const sender = document.getElementById('input-share-sender').value.trim();
+        const note = document.getElementById('input-share-note').value.trim();
+        const url = buildShareUrl(friend, sender, note);
         const previewWarn = !PUBLIC_BASE_URL.trim() && isTemporaryPreview();
         const msg = previewWarn
-          ? '⚠️ 미리보기 주소라 웹 배포 후 공유해 주세요!'
-          : (friend ? `🔗 ${friend}님 맞춤 공유 링크가 복사되었어요!` : '🔗 12월 생일 혜택 링크가 복사되었어요!');
+          ? '⚠️ 복사 완료되었습니다! (배포 후 공유해 주세요)'
+          : '✅ 복사 완료되었습니다! 카톡에 붙여넣어 보내세요.';
         copyTextToClipboard(url, msg);
-        closeShareModal();
+        showInlineCopyStatus('share-copy-status', msg);
+        flashButtonLabel('label-copy-share-url', '✅ 복사 완료!', '링크 복사');
       });
 
       document.getElementById('btn-copy-share-text').addEventListener('click', () => {
         const friend = document.getElementById('input-share-friend').value.trim();
-        const text = buildCopyMessageFor(friend, '', '');
-        copyTextToClipboard(text, '📋 지인에게 보낼 생일 혜택 문구가 복사되었어요!');
-        closeShareModal();
+        const sender = document.getElementById('input-share-sender').value.trim();
+        const note = document.getElementById('input-share-note').value.trim();
+        const text = buildCopyMessageFor(friend, sender, note);
+        const msg = '✅ 복사 완료되었습니다! 카톡에 붙여넣어 보내세요.';
+        copyTextToClipboard(text, msg);
+        showInlineCopyStatus('share-copy-status', msg);
+        flashButtonLabel('label-copy-share-text', '✅ 복사 완료!', '문구 복사');
       });
 
       document.getElementById('btn-native-share').addEventListener('click', async () => {
         const friend = document.getElementById('input-share-friend').value.trim();
-        const shareUrl = buildShareUrl(friend, '', '');
+        const sender = document.getElementById('input-share-sender').value.trim();
+        const note = document.getElementById('input-share-note').value.trim();
+        const shareUrl = buildShareUrl(friend, sender, note);
         const shareTitle = friend ? `${friend}님, 12월 생일을 축하드립니다!` : '12월 생일자 혜택 정리 · D/W 컨설팅';
+        const fromPrefix = sender ? `(${sender}님이 보냄) ` : '';
+        const noteSuffix = note ? ` "${note}"` : '';
         const shareText = friend
-          ? `🎂 ${friend}님, 12월 생일을 축하드립니다! 12월 생일 혜택 체크리스트를 보내드려요.`
-          : '🎂 12월 생일을 축하드립니다! 놓치기 쉬운 12월 생일 혜택을 한눈에 정리했어요.';
+          ? `🎂 ${fromPrefix}${friend}님, 12월 생일을 축하드립니다!${noteSuffix} 12월 생일 혜택 체크리스트를 보내드려요.`
+          : `🎂 ${fromPrefix}12월 생일을 축하드립니다!${noteSuffix} 놓치기 쉬운 12월 생일 혜택을 한눈에 정리했어요.`;
 
         if (navigator.share && typeof navigator.share === 'function') {
           try {
             await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
             closeShareModal();
-            showToast('💌 공유를 완료했어요!');
+            showToast('✅ 공유가 완료되었습니다!');
             return;
           } catch (err) {
             if (err && err.name === 'AbortError') return;
           }
         }
-        copyTextToClipboard(`${shareText}\n${shareUrl}`, '💌 공유 문구와 링크가 복사되었어요! 카톡에 붙여넣어 보내세요.');
-        closeShareModal();
+        const msg = '✅ 복사 완료되었습니다! 카톡에 붙여넣어 보내세요.';
+        copyTextToClipboard(`${shareText}\n${shareUrl}`, msg);
+        showInlineCopyStatus('share-copy-status', msg);
       });
 
       document.addEventListener('keydown', (e) => {
