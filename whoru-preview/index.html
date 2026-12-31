@@ -1601,12 +1601,12 @@
       .topbar-brand .brand-text { display: none; }
     }
 
-    /* ---------- 하단 고정 내비 (이전 · 다음 · 카톡) ---------- */
+    /* ---------- 하단 고정 내비 (이전 · 다음 · 전화 · 카톡) ---------- */
     .deck-nav {
       flex: 0 0 auto;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
       background: rgba(251, 249, 245, 0.97);
       border-top: 1px solid var(--line);
@@ -1651,9 +1651,18 @@
       box-shadow: 0 5px 14px rgba(30, 63, 43, 0.22);
     }
 
+    .nav-btn--tel {
+      flex: 0 0 auto;
+      padding: 0 11px;
+      background: #FFFFFF;
+      color: var(--forest);
+      border: 1.5px solid var(--forest);
+      font-size: 14.5px;
+    }
+
     .nav-btn--kakao {
       flex: 0 0 auto;
-      padding: 0 12px;
+      padding: 0 11px;
       background: var(--kakao);
       color: #3A3114;
       border: 1px solid #E0CF7F;
@@ -2892,10 +2901,11 @@
 
     </main>
 
-    <!-- ==================== 하단 고정 내비 (이전 · 다음 · 카톡) ==================== -->
+    <!-- ==================== 하단 고정 내비 (이전 · 다음 · 전화 · 카톡) ==================== -->
     <nav class="deck-nav" id="deckNav" aria-label="화면 이동" hidden>
       <button type="button" class="nav-btn nav-btn--prev" id="prevBtn"><span aria-hidden="true">←</span><span>이전</span></button>
       <button type="button" class="nav-btn nav-btn--next" id="nextBtn"><span id="nextLabel">다음</span><span aria-hidden="true">→</span></button>
+      <a class="nav-btn nav-btn--tel" href="tel:01066169646" aria-label="전화로 상담하기 010-6616-9646"><span aria-hidden="true">📞</span><span aria-hidden="true">전화</span></a>
       <a class="nav-btn nav-btn--kakao" href="https://open.kakao.com/o/s73HFHUi" target="_blank" rel="noopener noreferrer" aria-label="카카오톡으로 상담하기"><span aria-hidden="true">💬</span><span aria-hidden="true">카톡</span></a>
     </nav>
   </div>
