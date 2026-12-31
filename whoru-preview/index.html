@@ -1537,6 +1537,7 @@
       flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
+      overflow-anchor: none;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
     }
@@ -1820,15 +1821,23 @@
       color: #FFFFFF;
     }
 
-    .chip-opt[aria-pressed="true"]::before {
+    .chip-opt::before {
       content: "✓";
+      display: inline-block;
+      width: 0.95em;
       margin-right: 4px;
       font-weight: 900;
+      visibility: hidden;
+    }
+
+    .chip-opt[aria-pressed="true"]::before {
+      visibility: visible;
     }
 
     .q-preview {
       margin: 14px 0 0;
       padding: 10px 12px;
+      min-height: calc(1.55em * 2 + 22px);
       border-radius: 12px;
       background: var(--sage);
       border: 1px solid var(--sage-line);
@@ -3181,7 +3190,11 @@
           qPreview.textContent = '고르는 대로 다음 화면에서 딱 맞는 도움을 먼저 보여드릴게요.';
           return;
         }
-        qPreview.textContent = labels.join(' · ') + ' → ' + REC_INFO[topRecs()[0]].title + '부터 먼저 보여드릴게요.';
+        if (!a.want || !ANSWER_MAP.want[a.want]) {
+          qPreview.textContent = labels.join(' · ') + ' — 다음 화면에서 딱 맞게 보여드릴게요.';
+          return;
+        }
+        qPreview.textContent = labels.join(' · ') + ' → ' + REC_INFO[ANSWER_MAP.want[a.want]].title + '부터 먼저 보여드릴게요.';
       }
 
       function syncChips() {
