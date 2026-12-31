@@ -106,6 +106,13 @@
       flex-shrink: 0;
     }
 
+    .portrait--hero {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 14px;
+      margin: 0 0 14px;
+    }
+
     .portrait--sm {
       width: 56px;
       border-radius: 10px;
@@ -2140,7 +2147,6 @@
           </span>
           <p class="eyebrow gate-eyebrow">WELCOME</p>
           <p class="gate-q" id="gateTitle" tabindex="-1">성함이 어떻게 되세요?</p>
-          <p class="gate-desc">성함을 알려 주시면,<br /><strong>이름을 불러 드리며 인사드릴게요.</strong></p>
           <form class="gate-form" id="gateForm" novalidate>
             <label class="field-label" for="nameInput">이름</label>
             <input class="name-input" id="nameInput" name="name" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="12" placeholder="이름을 입력해 주세요" aria-describedby="nameHelp" />
@@ -2205,12 +2211,10 @@
         <div class="rec-list" id="recList"></div>
 
         <div class="bizcard hello-card" role="group" aria-label="김대원 명함">
-          <div class="bizcard-top">
-            <span class="portrait" role="img" aria-label="밤부쌤(판다)·모토리(다람쥐)·햄찌르(햄스터)가 한복을 입고 새해 세배를 드리는 그림"></span>
-            <div class="bizcard-id">
-              <p class="bizcard-brand">D/W 컨설팅</p>
-              <p class="bizcard-nick">대나무숲 김대원</p>
-            </div>
+          <span class="portrait portrait--hero" role="img" aria-label="밤부쌤(판다)·모토리(다람쥐)·햄찌르(햄스터)가 한복을 입고 새해 세배를 드리는 그림"></span>
+          <div class="bizcard-id">
+            <p class="bizcard-brand">D/W 컨설팅</p>
+            <p class="bizcard-nick">대나무숲 김대원</p>
           </div>
 
           <p class="bizcard-name">김대원</p>
